@@ -1,11 +1,19 @@
-import db from '../config/db.js';
+import db from "../config/db.js";
 
-export const userFindbyEmail = (email, callback) => {
-    const sql = "SELECT * FROM users WHERE email = ?";
-    db.query(sql, [email], callback);
+export const userFindbyEmail = async (email) => {
+  const [rows] = await db.query(
+    "SELECT * FROM users WHERE email = ?",
+    [email]
+  );
+
+  return rows;
 };
 
-export const userInsertData = ({ name, email, password }, callback) => {
-    const sql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
-    db.query(sql, [name, email, password], callback);
+export const userInsertData = async ({ name, email, password }) => {
+  const [result] = await db.query(
+    "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+    [name, email, password]
+  );
+
+  return result;
 };

@@ -1,35 +1,59 @@
-import "dotenv/config"; // ← first line, loads .env
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import db, { initializeDatabase } from "./config/db.js"; // Import the init function
+
+import db, { initializeDatabase } from "./config/db.js";
 import authRouters from "./routers/authRouters.js";
 import portfolioRouters from "./routers/portfolioRouters.js";
 
 const app = express();
 
-// FIXED: Removed the trailing slash from the Vercel URL
-app.use(cors({ origin: "https://daynamic-portfolio-nfmy.vercel.app" }));
-app.use(express.json());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      "https://daynamic-portfolio-nfmy.vercel.app",
+    ],
+  })
+);
+
+app.use(express.json({ limit: "10mb" }));
 
 app.use("/api/auth", authRouters);
 app.use("/api/portfolio", portfolioRouters);
 
-// Health check
-app.get("/api/health", (req, res) => {
-  db.query("SELECT 1", (err) => {
-    if (err) return res.status(500).json({ db: "down", error: err.message });
-    res.json({ status: "ok", db: "connected" });
-  });
+app.get("/api/health", async (req, res) => {
+  try {
+    await db.query("SELECT 1");
+
+    res.status(200).json({
+      status: "ok",
+      database: "connected",
+      databaseName: process.env.MYSQL_DATABASE,
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      database: "disconnected",
+    });
+  }
 });
 
-// Start the server ONLY after the database tables are initialized
-initializeDatabase()
-  .then(() => {
-    const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
+
+const startServer = async () => {
+  try {
+    await initializeDatabase();
+
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`Server running at http://localhost:${PORT}`);
+      console.log("MySQL database connected");
     });
-  })
-  .catch((err) => {
-    console.error("❌ Failed to initialize database. Server not started.", err);
-  });
+  } catch (error) {
+    console.error("Database initialization failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
