@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../../context/AuthContext";
 import styles from "./Sidebar.module.css";
 
@@ -85,6 +85,18 @@ const Sidebar = ({ onClose }) => {
           <span className={styles.icon}>⚙️</span>
           <span>Settings</span>
         </NavLink>
+
+        <p className={`${styles.navLabel} ${styles.navLabelSpaced}`}>
+          PUBLIC SITE
+        </p>
+
+        <Link to="/" onClick={handleLinkClick} className={styles.homeLink}>
+          <span className={styles.icon}>🏠</span>
+          <span>Back to Home</span>
+          <span className={styles.homeArrow} aria-hidden="true">
+            ↗
+          </span>
+        </Link>
       </nav>
 
       {/* User + Logout */}

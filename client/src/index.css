@@ -7,17 +7,23 @@
 :root {
   color-scheme: dark;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --brand-cyan: #22d3ee;
+  --brand-indigo: #6366f1;
+  --brand-violet: #8b5cf6;
+  --brand-rose: #fb7185;
+  --brand-amber: #fbbf24;
+  --bg-deep: #07070d;
 }
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #8b5cf6 #07070d;
+  scrollbar-color: #6366f1 #07070d;
   scrollbar-width: thin;
 }
 
 body {
   min-height: 100vh;
-  background: #07070d;
+  background: var(--bg-deep);
   color: #f1f5f9;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -39,7 +45,7 @@ select {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.45);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.55), rgba(139, 92, 246, 0.55));
   color: #ffffff;
 }
 
@@ -53,17 +59,17 @@ select {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6366f1, #8b5cf6, #ec4899);
+  background: linear-gradient(180deg, #22d3ee, #6366f1, #8b5cf6, #fb7185);
   border-radius: 999px;
   border: 2px solid #07070d;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #818cf8, #a78bfa, #f472b6);
+  background: linear-gradient(180deg, #67e8f9, #818cf8, #a78bfa, #fda4af);
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid #22d3ee;
   outline-offset: 3px;
 }
 

@@ -7,8 +7,8 @@
   padding: 7rem 2rem;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.1), transparent 60%),
-    linear-gradient(180deg, #0d0d18 0%, #07070d 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
+    linear-gradient(180deg, #0d0d1c 0%, #060a14 100%);
   color: #f1f5f9;
   isolation: isolate;
 }
@@ -29,7 +29,7 @@
 .glow1 {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+  background: radial-gradient(circle, #22d3ee, transparent 70%);
   top: -15%;
   left: -5%;
 }
@@ -37,7 +37,7 @@
 .glow2 {
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, #ec4899, transparent 70%);
+  background: radial-gradient(circle, #fb7185, transparent 70%);
   bottom: -15%;
   right: -5%;
   animation-delay: -10s;
@@ -80,12 +80,12 @@
   background:
     linear-gradient(
       135deg,
-      rgba(139, 92, 246, 0.08) 0%,
-      rgba(236, 72, 153, 0.06) 50%,
-      rgba(99, 102, 241, 0.08) 100%
+      rgba(34, 211, 238, 0.1) 0%,
+      rgba(139, 92, 246, 0.1) 50%,
+      rgba(251, 113, 133, 0.08) 100%
     ),
-    rgba(20, 20, 32, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.15);
+    rgba(16, 18, 34, 0.6);
+  border: 1px solid rgba(34, 211, 238, 0.18);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow:

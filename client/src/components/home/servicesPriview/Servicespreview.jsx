@@ -8,28 +8,28 @@ const services = [
     title: "Web Development",
     description:
       "Modern, responsive websites built with React, Node.js, and the latest technologies.",
-    accent: "#6366f1",
+    accent: "#38bdf8",
   },
   {
     icon: "🎨",
     title: "UI/UX Design",
     description:
       "Beautiful, user-friendly interfaces that focus on conversion and engagement.",
-    accent: "#ec4899",
+    accent: "#fb7185",
   },
   {
     icon: "📱",
     title: "Mobile First",
     description:
       "Fully responsive designs that work flawlessly on all devices and screen sizes.",
-    accent: "#f59e0b",
+    accent: "#fbbf24",
   },
   {
     icon: "🔧",
     title: "Maintenance & Support",
     description:
       "Ongoing maintenance, security updates, and technical support for your site.",
-    accent: "#10b981",
+    accent: "#2dd4bf",
   },
 ];
 

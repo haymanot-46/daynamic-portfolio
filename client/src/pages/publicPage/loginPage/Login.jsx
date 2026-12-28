@@ -1,5 +1,5 @@
- import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext'; 
 import styles from './Login.module.css';
 
@@ -71,9 +71,17 @@ const Login = () => {
           />
         </div>
 
-        <button type="submit" disabled={isSubmitting}>
+        <button
+          type="submit"
+          className={styles.submitBtn}
+          disabled={isSubmitting}
+        >
           {isSubmitting ? 'Logging in...' : 'Login'}
         </button>
+
+        <Link to="/" className={styles.backHome}>
+          ← Back to Home
+        </Link>
       </form>
     </div>
   );

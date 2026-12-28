@@ -1,14 +1,33 @@
-/* Login.module.css – modern, responsive, with CSS Modules (camelCase) */
+/* Login.module.css – vibrant glassmorphic login */
 
 .loginContainer {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  background-size: 200% 200%;
-  animation: gradientShift 10s ease infinite;
-  padding: 1rem;
+  padding: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(34, 211, 238, 0.35), transparent 48%),
+    radial-gradient(ellipse at 88% 12%, rgba(139, 92, 246, 0.45), transparent 52%),
+    radial-gradient(ellipse at 78% 92%, rgba(251, 113, 133, 0.35), transparent 50%),
+    linear-gradient(135deg, #0a1024 0%, #1e1b4b 52%, #0b1728 100%);
+  background-size: 180% 180%;
+  animation: gradientShift 14s ease infinite;
+}
+
+.loginContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 78%);
+  pointer-events: none;
 }
 
 @keyframes gradientShift {
@@ -18,42 +37,67 @@
 }
 
 .loginForm {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 2rem;
-  padding: 2.5rem;
+  position: relative;
   width: 100%;
   max-width: 450px;
-  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 2.5rem;
+  border-radius: 1.75rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 35px 70px -25px rgba(2, 6, 23, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 60px -25px rgba(34, 211, 238, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.loginForm::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg, #22d3ee, #6366f1, #fb7185);
 }
 
 .loginForm:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 30px 55px rgba(0, 0, 0, 0.25);
+  transform: translateY(-4px);
+  box-shadow:
+    0 40px 80px -25px rgba(2, 6, 23, 0.7),
+    0 0 70px -22px rgba(139, 92, 246, 0.6);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .loginForm h1 {
+  margin: 0 0 1.5rem;
   text-align: center;
-  font-size: 2.2rem;
-  font-weight: 700;
-  background: linear-gradient(120deg, #667eea, #764ba2);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(120deg, #0891b2 0%, #4f46e5 50%, #e11d48 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.5px;
 }
 
 .errorMessage {
-  background: #fee2e2;
-  color: #dc2626;
+  margin-bottom: 1.4rem;
   padding: 0.75rem 1rem;
   border-radius: 1rem;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-left: 4px solid #f43f5e;
+  color: #be123c;
   font-size: 0.875rem;
-  margin-bottom: 1.5rem;
   text-align: center;
-  border-left: 4px solid #dc2626;
   animation: shake 0.3s ease;
 }
 
@@ -64,79 +108,130 @@
 }
 
 .formGroup {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .formGroup label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  color: #333;
-  font-size: 0.9rem;
-  letter-spacing: 0.3px;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  color: #334155;
 }
 
 .formGroup input {
   width: 100%;
-  padding: 0.9rem 1.2rem;
+  padding: 0.9rem 1.15rem;
   font-size: 1rem;
   border: 2px solid #e2e8f0;
   border-radius: 1rem;
-  transition: all 0.3s ease;
-  background: white;
-  color: #1a202c;
+  background: #f8fafc;
+  color: #0f172a;
   outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .formGroup input:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.16);
 }
 
 .formGroup input::placeholder {
-  color: #a0aec0;
+  color: #94a3b8;
   font-size: 0.9rem;
 }
 
-button[type="submit"] {
+.submitBtn {
   width: 100%;
-  padding: 0.9rem;
-  background: linear-gradient(120deg, #667eea, #764ba2);
-  color: white;
+  margin-top: 0.4rem;
+  padding: 0.92rem;
   border: none;
   border-radius: 1rem;
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-  margin-top: 0.5rem;
+  background: linear-gradient(120deg, #06b6d4 0%, #4f46e5 52%, #8b5cf6 100%);
+  background-size: 180% 180%;
+  box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 0.75);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background-position 0.4s ease;
 }
 
-button[type="submit"]:hover {
-  transform: scale(1.02);
-  background: linear-gradient(120deg, #5a67d8, #6b46a0);
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+.submitBtn:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: 0 18px 34px -12px rgba(6, 182, 212, 0.75);
 }
 
-button[type="submit"]:disabled {
-  opacity: 0.7;
+.submitBtn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
   transform: none;
-  background: linear-gradient(120deg, #94a3b8, #7e8c9e);
+  background: linear-gradient(120deg, #94a3b8, #64748b);
+  box-shadow: none;
+}
+
+.backHome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 1.2rem;
+  padding: 0.6rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.backHome:hover {
+  color: #0891b2;
+  background: rgba(34, 211, 238, 0.1);
+  transform: translateX(-3px);
 }
 
 @media (max-width: 480px) {
   .loginForm {
-    padding: 1.5rem;
+    padding: 1.6rem;
   }
+
   .loginForm h1 {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
   }
+
   .formGroup input {
-    padding: 0.75rem 1rem;
+    padding: 0.78rem 1rem;
   }
-  button[type="submit"] {
-    padding: 0.75rem;
+
+  .submitBtn {
+    padding: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loginContainer,
+  .loginForm,
+  .errorMessage {
+    animation: none;
+  }
+
+  .loginForm,
+  .submitBtn,
+  .backHome {
+    transition: none;
+  }
+
+  .loginForm:hover,
+  .submitBtn:hover,
+  .backHome:hover {
+    transform: none;
   }
 }

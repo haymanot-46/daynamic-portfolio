@@ -5,7 +5,7 @@ const skillCategories = [
   {
     category: "Frontend",
     icon: "🎨",
-    accent: "#ec4899",
+    accent: "#fb7185",
     skills: [
       { name: "React", level: 90 },
       { name: "JavaScript", level: 90 },
@@ -16,7 +16,7 @@ const skillCategories = [
   {
     category: "Backend",
     icon: "⚙️",
-    accent: "#6366f1",
+    accent: "#818cf8",
     skills: [
       { name: "Node.js", level: 85 },
       { name: "Express", level: 80 },
@@ -26,7 +26,7 @@ const skillCategories = [
   {
     category: "Database & Tools",
     icon: "🗄️",
-    accent: "#10b981",
+    accent: "#2dd4bf",
     skills: [
       { name: "MongoDB", level: 75 },
       { name: "MySQL", level: 80 },
