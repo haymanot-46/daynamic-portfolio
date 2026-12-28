@@ -1,17 +1,23 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import {
-  userFindbyEmail,
-  userInsertData,
-} from "../models/userModel.js";
+import { userFindbyEmail } from "../models/userModel.js";
 
 export const loginAdmin = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const password = req.body.password;
 
-    if (!email || !password) {
+    if (!email || typeof password !== "string" || !password) {
       return res.status(400).json({
         message: "Email and password are required",
+      });
+    }
+
+    if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+      console.error("JWT_SECRET is missing or too short");
+
+      return res.status(500).json({
+        message: "Server authentication configuration error",
       });
     }
 
@@ -33,7 +39,10 @@ export const loginAdmin = async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: user.id, email: user.email },
+      {
+        id: user.id,
+        email: user.email,
+      },
       process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
@@ -49,50 +58,9 @@ export const loginAdmin = async (req, res) => {
     });
   } catch (error) {
     console.error("LOGIN ERROR:", error.message);
+
     return res.status(500).json({
       message: "Login failed",
-    });
-  }
-};
-
-export const createAdmin = async (req, res) => {
-  try {
-    const { name, email, password } = req.body;
-
-    if (!name || !email || !password) {
-      return res.status(400).json({
-        message: "All fields are required",
-      });
-    }
-
-    if (password.length < 8) {
-      return res.status(400).json({
-        message: "Password must contain at least 8 characters",
-      });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    await userInsertData({
-      name,
-      email,
-      password: hashedPassword,
-    });
-
-    return res.status(201).json({
-      message: "User created successfully",
-    });
-  } catch (error) {
-    console.error("REGISTER ERROR:", error.message);
-
-    if (error.code === "ER_DUP_ENTRY") {
-      return res.status(409).json({
-        message: "Email already exists",
-      });
-    }
-
-    return res.status(500).json({
-      message: "Registration failed",
     });
   }
 };

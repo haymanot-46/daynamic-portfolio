@@ -1,39 +1,36 @@
-import jwt from 'jsonwebtoken';
+import jwt from "jsonwebtoken";
 
 export const verfidata = (req, res, next) => {
-    const authHeader = req.headers.authorization;
+  const authHeader = req.headers.authorization;
 
-    // If Authorization header is missing, stop here
-    if (!authHeader) {
-        console.log('auth header is not found');
-        return res.status(401).json({
-            message: 'No Authorization header provided'
-        });
-    }
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({
+      message: "Authentication required",
+    });
+  }
 
-    // Check header format
-    if (!authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({
-            message: 'Invalid Authorization format'
-        });
-    }
+  const token = authHeader.slice(7).trim();
 
-    const token = authHeader.split(' ')[1];
+  if (!token) {
+    return res.status(401).json({
+      message: "Authentication token is missing",
+    });
+  }
 
-    if (!token) {
-        return res.status(401).json({
-            message: 'No token provided'
-        });
-    }
+  if (!process.env.JWT_SECRET) {
+    console.error("JWT_SECRET is not configured");
 
-    try {
-        const verify = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = verify;
-        next();
-    } catch (error) {
-        return res.status(401).json({
-            message: 'Invalid token',
-            error: error.message
-        });
-    }
+    return res.status(500).json({
+      message: "Server authentication configuration error",
+    });
+  }
+
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch {
+    return res.status(401).json({
+      message: "Invalid or expired authentication token",
+    });
+  }
 };
