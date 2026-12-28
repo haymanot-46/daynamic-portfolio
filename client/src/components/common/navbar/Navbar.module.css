@@ -66,6 +66,16 @@
   background: rgba(148, 163, 184, 0.08);
   border: 1px solid rgba(148, 163, 184, 0.15);
   flex-shrink: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.logo:hover .logoImgWrap {
+  transform: rotate(-6deg) scale(1.06);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 8px 20px -8px rgba(139, 92, 246, 0.8);
 }
 
 .logoImg {
@@ -124,6 +134,23 @@
 .link:hover {
   color: #e2e8f0;
   background: rgba(148, 163, 184, 0.06);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a78bfa, #ec4899);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.link:hover::after {
+  width: 14px;
 }
 
 .linkActive {
